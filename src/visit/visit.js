@@ -166,10 +166,7 @@ export function startMuseum({
     $('place').textContent = room?.title ?? 'Gallery hall';
     $('walk-hint').hidden = Boolean(room || movedOnce || !scene);
     $('address').textContent =
-      'Floor ' +
-      String(floor.number).padStart(2, '0') +
-      ' / ' +
-      (room?.wing ?? 'The nnxyz Rooms');
+      'Floor ' + floor.number + (room ? ' · ' + room.wing : '');
     $('wing-dot').style.background = room?.color ?? '#9a978c';
     $('works-button').hidden = false;
     $('works-button').textContent = room ? 'Browse works' : 'Choose a room';
