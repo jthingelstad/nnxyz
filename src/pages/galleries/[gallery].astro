@@ -95,10 +95,8 @@ const shareImage =
       Back to {room.wingTitle}
     </a>
     <header class="exhibition-opening" id="tour-top">
-      <p class="exhibition-meta room-context">
-        {room.wingTitle}
-        {part && ` · ${part.title}`}
-      </p>
+      {/* The back link names the wing; only a part adds anything here. */}
+      {part && <p class="exhibition-meta room-context">{part.title}</p>}
       <h1>{room.title}</h1>
       <div class="gallery-introduction">
         {room.introduction.map((paragraph) => (

@@ -70,11 +70,11 @@ const stairBottom = project(floors[0], floors[0].stairs.x, floors[0].stairs.y);
     <h1>Map</h1>
     <p class="wing-introduction">
       The collection as one building on three floors. Enter on the ground floor,
-      where Abstract, Other nnxyz and Scrimshaw open off the hall. Faces and
-      Rawblocks are on the second floor, and New Nifty on the Block fills the
-      third in its three dated parts. Every work hangs in one room, in the order
-      it was drawn, and each room has a door into the next. Room sizes follow
-      the number of works. Choose a room to enter it.
+      where Abstract, Other nnxyz, Scrimshaw and After Nifty Ink open off the
+      hall. Faces and Rawblocks are on the second floor, and New Nifty on the
+      Block fills the third in its three dated parts. Every work hangs in one
+      room, in the order it was drawn, and each room has a door into the next.
+      Room sizes follow the number of works. Choose a room to enter it.
     </p>
     <VisitLink>Enter the gallery hall</VisitLink>
     <div class="floor-plan-frame">
@@ -373,21 +373,6 @@ const stairBottom = project(floors[0], floors[0].stairs.x, floors[0].stairs.y);
         </section>
       ))}
     </div>
-    <ul class="plan-legend" aria-label="Wings">
-      {legend.map((item) => (
-        <li>
-          <span
-            class="plan-swatch"
-            style={`background: ${WING_COLORS[item.id]}`}
-          />
-          <a href={item.href}>{item.title}</a>
-          <span class="exhibition-meta">
-            floor {item.floor} · {item.rooms}{' '}
-            {item.rooms === 1 ? 'room' : 'rooms'} · {item.count} works
-          </span>
-        </li>
-      ))}
-    </ul>
     <p class="museum-footer">
       {total} works in {rooms.length} rooms.
     </p>
