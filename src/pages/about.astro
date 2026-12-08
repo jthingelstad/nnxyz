@@ -7,6 +7,7 @@ const inks = artworks.filter((work) => work.artistName === 'nnxyz').length;
 const scrimshaw = artworks.length - inks;
 const later = onchainReady ? onchainArtworks.length : 0;
 const nnxyzTotal = inks + abstractArtworks.length + later;
+const editions = artworks.reduce((n, work) => n + work.ownedEditionCount, 0);
 ---
 
 <Layout title="About the collection — The nnxyz Rooms">
@@ -22,7 +23,7 @@ const nnxyzTotal = inks + abstractArtworks.length + later;
     <p>
       This gallery brings together {nnxyzTotal} nnxyz works and {scrimshaw}{' '}
       works by Scrimshaw. The Nifty Ink archive preserves {artworks.length}{' '}
-      drawings representing 633 owned editions at its saved snapshots.
+      drawings representing {editions} owned editions at its saved snapshots.{' '}
       {abstractArtworks.length} Abstract works have been recovered from the
       collector’s earlier public gallery
       {later > 0 && (
@@ -53,7 +54,7 @@ const nnxyzTotal = inks + abstractArtworks.length + later;
     </p>
     <h2>Collection history</h2>
     <p>
-      NNOTB means “New Nifty on the Block,” as recorded in the collector’s
+      NNOTB means “New Nifty on the Block,” as recorded in the collector’s{' '}
       <a href="https://www.thingelstad.com/art/nnxyz/">earlier gallery</a>. That
       account describes Faces as the first Nifty Ink series and Rawblocks as the
       third. Each collection keeps its original artwork titles; an “origin”
@@ -71,7 +72,7 @@ const nnxyzTotal = inks + abstractArtworks.length + later;
       The earlier{' '}
       <a href="https://www.thingelstad.com/art/nnxyz/abstract/">
         Abstract account
-      </a>
+      </a>{' '}
       also lists scrimshaw.eth as the gift recipient beside #06. The ledger
       confirms the April 2022 gifts; the earlier gallery’s dates and lists are
       the collector’s historical account, kept distinct from a current ownership
