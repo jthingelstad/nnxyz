@@ -647,10 +647,10 @@ try {
   await page.locator('#provenance summary').focus();
   await page.keyboard.press('Space');
   assert.ok(await page.locator('#provenance dl').isVisible());
-  assert.ok(
-    (await page.locator('#provenance').innerText()).includes(
-      'Timing is reconstructed',
-    ),
+  // The one timing note sits under the player, not in the details panel.
+  assert.equal(
+    await page.locator('.playback-note').first().innerText(),
+    'Playback timing is reconstructed.',
   );
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download SVG', exact: true }).click();
