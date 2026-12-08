@@ -39,9 +39,33 @@ const reading = place.work.reading;
 const recordedAt = place.work.facts.recordedAt;
 // The archived label converts the creation time to US Central; the site shows
 // the archived instant in UTC and lets the browser add the viewer's local time.
-const technical = label.technical.filter(
-  (fact) => fact.id !== 'recorded-creation',
-);
+// The catalog keeps each fact under its archival name; the panel uses plain
+// words, folds the background passes into the stroke count, and leaves out
+// the sampled points and the drawing's coordinate space, which the strokes
+// and the image size already describe.
+const factOf = (id: string) =>
+  label.technical.find((fact) => fact.id === id)?.value;
+const helperStrokes = Number(factOf('helper-strokes') ?? 0);
+const shownFacts: Record<string, string> = {
+  artist: 'Artist',
+  medium: 'Medium',
+  'recorded-strokes': 'Strokes',
+  png: 'Original image',
+  'owned-editions': 'Editions held',
+};
+const technical = label.technical
+  .filter((fact) => fact.id in shownFacts)
+  .map((fact) => ({
+    label: shownFacts[fact.id],
+    value:
+      typeof fact.value === 'object'
+        ? `${fact.value.width} × ${fact.value.height} pixels`
+        : fact.id === 'recorded-strokes' && helperStrokes > 0
+          ? `${fact.value}, including ${helperStrokes} background ${
+              helperStrokes === 1 ? 'pass' : 'passes'
+            }`
+          : String(fact.value),
+  }));
 const tokens = ownedTokens(work.inkId);
 // The story facts: the artist's own post about the drawing, and the day and
 // way it reached the collector (curation/story/facts.json).
@@ -209,11 +233,7 @@ const strokeMeasures = technique ? measures.get(work.inkId) : undefined;
             {technical.map((fact) => (
               <>
                 <dt>{fact.label}</dt>
-                <dd>
-                  {typeof fact.value === 'object'
-                    ? `${fact.value.width} × ${fact.value.height}`
-                    : fact.value}
-                </dd>
+                <dd>{fact.value}</dd>
               </>
             ))}
           </dl>
@@ -236,10 +256,7 @@ const strokeMeasures = technique ? measures.get(work.inkId) : undefined;
               Original PNG
             </a>
           </p>
-          <p>
-            The label is a visual reading, not a claim about the artist’s
-            intentions. Dates are UTC, from the archived creation timestamp.
-          </p>
+          <p>Dates are UTC, from the archived creation timestamp.</p>
         </div>
       </details>
     </div>
