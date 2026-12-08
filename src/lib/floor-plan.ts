@@ -77,7 +77,9 @@ export const LEGEND_W = 300;
 export const WIDTH = 1720;
 export const HEIGHT = 60 + FLOOR_GAP * 2 + (PLAN_W + PLAN_H) * SIN + SLAB + 110;
 
-const count = (room: Room) => roomWorks(room).length;
+// A related work hung after a room (the Scrimshaw greeting after Occasions and
+// Figures) is on that room's wall, so it counts there, as on the notes page.
+const count = (room: Room) => roomWorks(room).length + room.relatedItems.length;
 const wing = (id: string) => wings.find((w) => w.id === id)!;
 const total = (rooms: Room[]) => rooms.reduce((n, r) => n + count(r), 0);
 

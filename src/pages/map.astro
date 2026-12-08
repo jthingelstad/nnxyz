@@ -18,7 +18,10 @@ import {
   type Floor,
   type Rect,
 } from '../lib/floor-plan';
-const total = rooms.reduce((n, room) => n + roomWorks(room).length, 0);
+const total = rooms.reduce(
+  (n, room) => n + roomWorks(room).length + room.relatedItems.length,
+  0,
+);
 // Phones get the same floors as a stack of cards: the rooms of each wing or
 // part plate, in room order, as tiles.
 const roomsOf = (floor: Floor, plate: Floor['plates'][number]) =>
