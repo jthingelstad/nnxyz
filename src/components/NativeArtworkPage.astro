@@ -199,14 +199,10 @@ const strokeMeasures = technique ? measures.get(work.inkId) : undefined;
           {numbered?.previous && numbered?.next && (
             <p class="collection-position">
               Between {displayTitle(byId.get(numbered.previous.inkId)!)} and{' '}
-              {displayTitle(byId.get(numbered.next.inkId)!)} in the owned title
-              sequence.
+              {displayTitle(byId.get(numbered.next.inkId)!)} among the works
+              collected.
             </p>
           )}
-          <p>
-            Playback follows recorded paths and order. Timing is reconstructed;
-            the archive does not record the artist’s speed or pauses.
-          </p>
           <dl>
             {recordedAt && (
               <>
