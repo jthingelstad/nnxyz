@@ -41,6 +41,11 @@ const files = import.meta.glob<string>(
   },
 );
 
+// The front matter keeps the repository file behind each source, for whoever
+// maintains the record; the public page names the source in words only.
+const REPO_PATH = /\s*\((?:curation|data)\/[^()]*\)/g;
+export const publicSource = (source: string) => source.replace(REPO_PATH, '');
+
 function parseFrontMatter(raw: string, name: string) {
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) throw new Error(`${name}: missing front matter`);
@@ -53,7 +58,7 @@ function parseFrontMatter(raw: string, name: string) {
       continue;
     }
     if (inSources && line.startsWith('  - ')) {
-      sources.push(line.slice(4).trim());
+      sources.push(publicSource(line.slice(4).trim()));
       continue;
     }
     inSources = false;
