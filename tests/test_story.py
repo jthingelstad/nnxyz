@@ -54,6 +54,19 @@ class StoryPageTests(unittest.TestCase):
         self.assertEqual(sorted(orders), list(range(1, 7)))
         self.assertEqual(len(set(titles)), 6)
 
+    def test_public_sources_name_no_repository_files(self):
+        # src/lib/story.ts drops the "(curation/...)" and "(data/...)" notes
+        # that tell maintainers which file holds a source; readers get words.
+        repo_path = re.compile(r"\s*\((?:curation|data)/[^()]*\)")
+        for page in self.pages:
+            head = page.read_text().split("---\n")[1]
+            for line in head.split("\n"):
+                if not line.startswith("  - "):
+                    continue
+                shown = repo_path.sub("", line[4:].strip())
+                self.assertNotRegex(shown, r"curation/|data/|\.json", page.name)
+                self.assertNotRegex(shown, r"\s[.,;]|\(\s*\)", page.name)
+
     def test_timeline_page_names_every_month_once_and_the_data_has_them(self):
         page = next(p for p in self.pages if front_matter(p)[0].get("kind") == "timeline")
         months = re.findall(r"^\{\{month (\d{4}-\d{2})\}\}$", page.read_text(), re.M)
