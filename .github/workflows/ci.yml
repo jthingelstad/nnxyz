@@ -33,6 +33,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: pipx run --spec cfn-lint==1.57.2 cfn-lint infra/storage.json infra/certificate.json infra/site.json infra/delivery.json
       - run: npm run validate:infra
+      - run: npm run validate:onchain
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
@@ -121,7 +122,7 @@ jobs:
         run: |
           if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo changed=true >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(curation/|data/(gallery|abstract|tokens)\.json$|infra/(abstract-)?dataset.*\.json$|tools/(verify-collection\.py|verify-abstract\.py|verify-curation-catalog\.py|build-token-links\.py|hydrate-collection\.mjs)$)'; then
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(curation/|data/(gallery|abstract|tokens)\.json$|infra/(abstract-|onchain-)?dataset.*\.json$|tools/(restore-onchain\.py|verify-collection\.py|verify-abstract\.py|verify-curation-catalog\.py|build-token-links\.py|hydrate-collection\.mjs)$)'; then
             echo changed=true >> "$GITHUB_OUTPUT"
           else
             echo changed=false >> "$GITHUB_OUTPUT"

@@ -132,30 +132,62 @@ for (const [name, allowed] of [
     assert.notEqual(s.Resource, '*');
   }
 }
-const dataset = await read('dataset');
-assert.match(
-  dataset.key,
-  new RegExp(`^datasets/${dataset.sha256}/collection\\.tar\\.gz$`),
+// Each source snapshot is pinned by its archive hash and by a manifest of the
+// files it restores. What can be checked without the archive is checked here:
+// the key carries the hash, and the manifest in the repo is the one the pin
+// names, with the file and blob counts the pin records.
+const hex = /^[a-f0-9]{64}$/;
+async function pinned(name, prefix, restoredFiles) {
+  const pin = await read(name);
+  assert.match(pin.sha256, hex, `${name} sha256`);
+  assert.equal(pin.key, `${prefix}${pin.sha256}/collection.tar.gz`);
+  assert.match(pin.manifestSHA256, hex, `${name} manifestSHA256`);
+  const bytes = await fs.readFile(pin.manifestPath);
+  assert.equal(
+    createHash('sha256').update(bytes).digest('hex'),
+    pin.manifestSHA256,
+    `${pin.manifestPath} is not the manifest ${name}.json pins`,
+  );
+  const files = JSON.parse(bytes);
+  for (const entry of files) {
+    assert.deepEqual(Object.keys(entry).sort(), ['projectPath', 'sha256']);
+    assert.ok(
+      entry.projectPath.startsWith('collection/') &&
+        !entry.projectPath.split('/').includes('..'),
+      `${name}: ${entry.projectPath}`,
+    );
+    assert.match(entry.sha256, hex, `${name}: ${entry.projectPath}`);
+  }
+  assert.equal(
+    new Set(files.map((entry) => entry.projectPath)).size,
+    files.length,
+    `${name}: a path is listed twice`,
+  );
+  assert.equal(files.length, pin.restoredFiles, `${name} restoredFiles`);
+  assert.equal(
+    new Set(files.map((entry) => entry.sha256)).size,
+    pin.uniqueBlobs,
+    `${name} uniqueBlobs`,
+  );
+  assert.equal(pin.restoredFiles, restoredFiles, `${name} restoredFiles`);
+  return { pin, files };
+}
+const { pin: dataset } = await pinned('dataset', 'datasets/', 11592);
+const { pin: abstractDataset, files: abstractFiles } = await pinned(
+  'abstract-dataset',
+  'datasets/abstract/',
+  57,
 );
-assert.equal(dataset.restoredFiles, 11592);
-const abstractDataset = await read('abstract-dataset');
 assert.equal(abstractDataset.bucket, dataset.bucket);
-assert.match(
-  abstractDataset.key,
-  new RegExp(
-    `^datasets/abstract/${abstractDataset.sha256}/collection\\.tar\\.gz$`,
-  ),
+const { pin: onchainDataset } = await pinned(
+  'onchain-dataset',
+  'datasets/onchain/',
+  157,
 );
-const abstractFiles = await fs.readFile(abstractDataset.manifestPath);
-assert.equal(
-  createHash('sha256').update(abstractFiles).digest('hex'),
-  abstractDataset.manifestSHA256,
-);
-assert.equal(JSON.parse(abstractFiles).length, abstractDataset.restoredFiles);
-assert.equal(abstractDataset.restoredFiles, 57);
+assert.equal(onchainDataset.bucket, dataset.bucket);
 const recovered = JSON.parse(await fs.readFile('data/abstract.json', 'utf8'));
 assert.deepEqual(
-  JSON.parse(abstractFiles).map((entry) => [entry.projectPath, entry.sha256]),
+  abstractFiles.map((entry) => [entry.projectPath, entry.sha256]),
   recovered.files.map((entry) => [entry.path, entry.sha256]),
 );
 console.log(
