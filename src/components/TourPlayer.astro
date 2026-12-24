@@ -10,10 +10,12 @@ const { tour, roomTitle } = Astro.props;
 ---
 
 <div class="tour-player" data-tour-player data-tour-state="idle" hidden>
+  {/* A title in the data must never close the script element: "<" goes out
+       as its JSON escape, which JSON.parse reads back as the same character. */}
   <script
     type="application/json"
     data-tour-stops
-    set:html={JSON.stringify(tour.stops)}
+    set:html={JSON.stringify(tour.stops).replace(/</g, '\\u003c')}
   />
   <audio data-tour-audio preload="none"></audio>
   <div class="tour-bar" data-tour-bar hidden>
