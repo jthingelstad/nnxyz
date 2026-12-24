@@ -58,7 +58,6 @@ export function displayTitle(work: Pick<DisplayArtwork, 'name'>): string {
     .replace(/^nnxyz nnotb/i, 'NNOTB')
     .replace(/^nnxyz rawblocks/i, 'Rawblocks')
     .replace(/^nnxyz abstract/i, 'Abstract')
-    .replace(/^nnxyz nifty faces px/i, 'Nifty Faces px')
     .replace(/^nnxyzcccc/i, 'Chic City Cat')
     .replace(/^nnxyzic Heaven or Hell/i, 'Heaven or Hell')
     .replace(/^nnxyz foca/i, 'Friends of Country Air')
