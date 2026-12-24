@@ -54,14 +54,47 @@ class Page(HTMLParser):
                 self.refs.append(candidate.split()[0])
 
 
-INLINE_SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S)
-INLINE_HANDLER = re.compile(r"<[^>]+\son[a-z]+=")
+# Script types a browser does not run: data blocks, which no policy governs.
+DATA_SCRIPT_TYPES = {"application/json", "application/ld+json"}
+
+
+class InlineCode(HTMLParser):
+    """The inline scripts a browser would run, and whether the page has an inline
+    event handler or a <style> element."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.scripts = []
+        self.handler = False
+        self.style = False
+        self._body = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.handler = self.handler or any(name.startswith("on") for name in attrs)
+        self.style = self.style or tag == "style"
+        kind = (attrs.get("type") or "").strip().lower()
+        if tag == "script" and "src" not in attrs and kind not in DATA_SCRIPT_TYPES:
+            self._body = []
+
+    def handle_data(self, data):
+        if self._body is not None:
+            self._body.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._body is not None:
+            self.scripts.append("".join(self._body))
+            self._body = None
+
+
+def script_hash(body):
+    return base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
 
 
 def policy_problems(pages):
     """The Content-Security-Policy in infra/site.json names each inline script by its
     hash. A script that changes must change there too, through a reviewed change set,
-    before the page is published, or browsers refuse it. JSON data blocks are not run."""
+    before the page is published, or browsers refuse it."""
     policy = json.loads((ROOT / "infra/site.json").read_text())["Resources"]["Headers"][
         "Properties"
     ]["ResponseHeadersPolicyConfig"]["SecurityHeadersConfig"]["ContentSecurityPolicy"][
@@ -69,19 +102,20 @@ def policy_problems(pages):
     ]
     problems = set()
     for page in pages:
-        html = page.read_text()
-        rel = page.relative_to(DIST).as_posix()
-        for attrs, body in INLINE_SCRIPT.findall(html):
-            if re.search(r"\bsrc=", attrs) or "application/" in attrs:
-                continue
-            digest = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
-            if f"'sha256-{digest}'" not in policy:
+        code = InlineCode()
+        code.feed(page.read_text())
+        for body in code.scripts:
+            if f"'sha256-{script_hash(body)}'" not in policy:
                 problems.add(
                     f"an inline script the Content-Security-Policy does not name: add "
-                    f"'sha256-{digest}' to script-src in infra/site.json and apply it first"
+                    f"'sha256-{script_hash(body)}' to script-src in infra/site.json and "
+                    "apply it first"
                 )
-        if INLINE_HANDLER.search(html):
-            problems.add(f"{rel}: an inline event handler, which the policy refuses")
+        if code.handler:
+            problems.add(
+                f"{page.relative_to(DIST).as_posix()}: an inline event handler, "
+                "which the policy refuses"
+            )
     return sorted(problems)
 
 
