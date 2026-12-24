@@ -319,19 +319,21 @@ def main():
             }
         )
     series = collections.Counter(w["collectionId"] for w in gallery)
+    # The gallery also holds Scrimshaw's drawings; this entry counts the artist's own.
+    own = [w for w in gallery if w["artistName"] == "nnxyz"]
     nifty_ink = {
         "platform": "Nifty Ink (Gnosis)",
-        "inksCreated": 593,
-        "inksCreatedBasis": "createInk calls in the ledger; the artist's page shows 595",
-        "inksOwned": len(gallery),
-        "editionsOwned": holdings["niftyInk"]["nnxyzTokensHeld"],
+        "inksCreated": 595,
+        "inksCreatedBasis": "Nifty Ink's own count for the artist's main address, read October 16, 2026; the ledger shows 592 createInk calls that succeeded",
+        "inksOwned": len(own),
+        "editionsOwned": sum(w["ownedEditionCount"] for w in own),
         "series": [
             {"id": "nifty-faces", "title": "Nifty Faces", "owned": series["nifty-faces"]},
             {"id": "nnotb", "title": "New Nifty on the Block", "owned": series["nnotb"]},
             {"id": "rawblocks", "title": "Rawblocks", "owned": series["rawblocks"]},
             {"id": "nnxyz-other", "title": "Other nnxyz", "owned": series["nnxyz-other"]},
         ],
-        "note": "Every ink the collector holds is on the site. Twenty or so of the artist's inks are held by others or were burned unsold; nnxyz #65 (January 2025) is one.",
+        "note": "Every ink the collector holds is on the site. The rest of the artist's inks, close to fifty, are held by others or were burned unsold; nnxyz #65 (January 2025) is one.",
     }
     census = {
         "schemaVersion": 1,
