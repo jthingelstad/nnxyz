@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Validate generated routes, links and metadata, and that every media URL is published."""
 
+import base64
 from datetime import datetime, timezone
+import hashlib
 from html.parser import HTMLParser
 import json
 import os
@@ -52,6 +54,37 @@ class Page(HTMLParser):
                 self.refs.append(candidate.split()[0])
 
 
+INLINE_SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S)
+INLINE_HANDLER = re.compile(r"<[^>]+\son[a-z]+=")
+
+
+def policy_problems(pages):
+    """The Content-Security-Policy in infra/site.json names each inline script by its
+    hash. A script that changes must change there too, through a reviewed change set,
+    before the page is published, or browsers refuse it. JSON data blocks are not run."""
+    policy = json.loads((ROOT / "infra/site.json").read_text())["Resources"]["Headers"][
+        "Properties"
+    ]["ResponseHeadersPolicyConfig"]["SecurityHeadersConfig"]["ContentSecurityPolicy"][
+        "ContentSecurityPolicy"
+    ]
+    problems = set()
+    for page in pages:
+        html = page.read_text()
+        rel = page.relative_to(DIST).as_posix()
+        for attrs, body in INLINE_SCRIPT.findall(html):
+            if re.search(r"\bsrc=", attrs) or "application/" in attrs:
+                continue
+            digest = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
+            if f"'sha256-{digest}'" not in policy:
+                problems.add(
+                    f"an inline script the Content-Security-Policy does not name: add "
+                    f"'sha256-{digest}' to script-src in infra/site.json and apply it first"
+                )
+        if INLINE_HANDLER.search(html):
+            problems.add(f"{rel}: an inline event handler, which the policy refuses")
+    return sorted(problems)
+
+
 def main():
     # ONCHAIN_PREVIEW=1 builds After Nifty Ink from locally generated media/ before
     # the Mac publishes it; the same flag relaxes the published-media check for
@@ -60,6 +93,8 @@ def main():
     gallery = json.loads((ROOT / "data/gallery.json").read_text())
     abstract = json.loads((ROOT / "data/abstract.json").read_text())["artworks"]
     pages = sorted(DIST.rglob("*.html"))
+    refused = policy_problems(pages)
+    assert not refused, "\n".join(refused)
     media = json.loads((ROOT / "data/media.json").read_text())["objects"]
     # After Nifty Ink opens only once its media is published (src/lib/onchain.ts);
     # the same rule decides which rooms and works the build should contain.
