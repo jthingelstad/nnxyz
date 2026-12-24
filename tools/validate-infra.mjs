@@ -63,7 +63,17 @@ assert.equal(
   'redirect-to-https',
 );
 assert.equal(site.Resources.CachePolicy.Properties.CachePolicyConfig.MinTTL, 0);
-// The access log keeps two weeks and never records who made a request.
+// The index function's redirect stays on this site: "//host/x" and "/\host/x"
+// in a Location header would send a browser to host.
+const index = new Function(
+  `${site.Resources.IndexFunction.Properties.FunctionCode}; return handler;`,
+)();
+const ask = (uri) => index({ request: { uri } });
+assert.equal(ask('/map').headers.location.value, '/map/');
+assert.equal(ask('//example.com/x').headers.location.value, '/example.com/x/');
+assert.equal(ask('/\\example.com/x').headers.location.value, '/example.com/x/');
+assert.equal(ask('/map/').uri, '/map/index.html');
+// The access log keeps two years and never records who made a request.
 const accessLog = site.Resources.AccessLogDelivery.Properties.RecordFields;
 assert.ok(accessLog.includes('time-to-first-byte'));
 assert.ok(
