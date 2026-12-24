@@ -29,7 +29,7 @@ npm test
 npm run build
 ```
 
-The build creates 757 HTML pages in `dist/`: 672 artworks, 30 rooms, six collection entrances, the story index and six story pages, the home, technique, catalogue, map, search, screen saver, about, curator's notes and 404 pages and 33 redirects from retired addresses, plus the screen saver's JSON, `llms.txt` with its full-text companion `llms-full.txt`, `robots.txt`, a sitemap of the 723 public pages and the search index under `pagefind/`. Nifty Ink artwork paths use immutable drawing CIDs; Abstract and After Nifty Ink paths use chain/contract/token identities. No model invocation or cloud service is needed.
+The build creates 758 HTML pages in `dist/`: 672 artworks, 30 rooms, six collection entrances, the story index and six story pages, the home, technique, catalogue, map, search, screen saver, virtual visit, about, curator's notes and 404 pages and 33 redirects from retired addresses, plus the screen saver's JSON, `llms.txt` with its full-text companion `llms-full.txt`, `robots.txt`, a sitemap of the 724 public pages and the search index under `pagefind/`. Nifty Ink artwork paths use immutable drawing CIDs; Abstract and After Nifty Ink paths use chain/contract/token identities. No model invocation or cloud service is needed.
 
 For browser checks, with a local server running:
 

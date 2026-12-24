@@ -29,7 +29,7 @@ The Mac no longer keeps `collection/` or `media/` (removed November 4, 2026, to 
 ## Published media is write-once
 
 The artwork is an archive: it was generated once and does not change. All
-7,704 media files (574 native SVGs and their two-decimal display copies, PNG
+7,711 media files (574 native SVGs and their two-decimal display copies, PNG
 copies, Nifty Ink WebPs at 320/640/1200/1600/2000 px, Abstract and on-chain
 images, original JPEGs, record downloads, and the audio tour's segments and
 covers) live permanently at the web bucket paths above. The site only
