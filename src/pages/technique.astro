@@ -50,55 +50,57 @@ const works = techniqueWorks.map((entry) => {
     </p>
     <p>
       Nifty Ink kept every stroke of every drawing in the order it was made. The
-      replay on each artwork page follows that order, and so can a measurement.
-      This page reads the stroke record of all {all.works} Nifty Ink drawings by
-      nnxyz in the collection, then shows twelve of them at five points in their
-      build. The archive stores no timing, so nothing here is a duration or a
-      speed; "first" and "last" mean order. The board's own background pass,
-      which {all.worksWithHelperPass} of the drawings carry, is counted apart
-      from the hand's strokes.
+      replay on each artwork page follows that order, and so do the measurements
+      here. This page reads the stroke record of all {all.works} Nifty Ink
+      drawings by nnxyz in the collection, then shows twelve of them at five
+      points in their build. The archive stores no timing, so nothing here is a
+      duration or a speed; "first" and "last" mean order. The board's own
+      background pass, which {all.worksWithHelperPass} of the drawings carry, is
+      counted apart from the hand's strokes.
     </p>
 
     <h2 id="findings">What the record shows</h2>
     <p>
-      <strong>The hand starts with line.</strong> The board lays the ground, and
-      the first drawn stroke after it covers almost nothing: the median first
-      stroke covers {percent(all.firstStrokeCoverageMedian)} of the canvas, and
-      only {percent(all.groundFirstShare)} of the drawings open with a stroke
-      that covers more than a quarter of it. nnxyz does not block in a big shape
-      and refine it. The drawing begins as line, and the mass accumulates.
+      <strong>The drawings start with line.</strong> The board lays the ground,
+      and the first drawn stroke after it covers almost nothing: the median
+      first stroke covers {percent(all.firstStrokeCoverageMedian)} of the
+      canvas, and only {percent(all.groundFirstShare)} of the drawings open with
+      a stroke that covers more than a quarter of it. nnxyz does not block in a
+      big shape and refine it. The drawing begins as line, and the mass
+      accumulates.
     </p>
     <p>
-      <strong>Broad to fine, every time.</strong> Across the sequence the median
-      stroke narrows from {width(tenths.widthMedian[0])} thousandths of the
-      canvas side in the first tenth to {width(tenths.widthMedian[9])} in the
-      last, and the median stroke shortens from{' '}
+      <strong>Broad strokes first, fine ones last.</strong> Across the sequence
+      the median stroke narrows from {width(tenths.widthMedian[0])} thousandths
+      of the canvas side in the first tenth to {width(tenths.widthMedian[9])} in
+      the last, and the median stroke shortens from{' '}
       {tenths.lengthMedian[0].toFixed(1)} canvas sides to{' '}
       {tenths.lengthMedian[9].toFixed(2)}. The last tenth is dots and short
       marks: the highlights, the teeth, the signature. Every series follows the
       same curve.
     </p>
     <p>
-      <strong>Burying is the method.</strong> The share of each new stroke that
-      lands on paint already laid rises from {percent(tenths.overpaintMean[0])}{' '}
-      in the first tenth to {percent(tenths.overpaintMean[9])} in the last. By
-      the midpoint nearly every mark goes over an earlier one. The Faces are the
-      most buried and fill the square to{' '}
-      {percent(by['nifty-faces'].finalCoverageMedian)}; the later series leave
-      more of the ground showing.
+      <strong>Most strokes cover earlier ones.</strong> The share of each new
+      stroke that lands on paint already laid rises from{' '}
+      {percent(tenths.overpaintMean[0])} in the first tenth to{' '}
+      {percent(tenths.overpaintMean[9])} in the last. By the midpoint nearly
+      every mark goes over an earlier one. The Faces are the most buried and
+      fill the square to {percent(by['nifty-faces'].finalCoverageMedian)}; the
+      later series leave more of the ground showing.
     </p>
     <p>
-      <strong>Paint arrives with the portraits.</strong> Translucent strokes are{' '}
-      {percent(by['nifty-faces'].translucentShareMedian)} of a typical Face and{' '}
-      {percent(by.rawblocks.translucentShareMedian)} of a typical Rawblocks. The
-      two peaks by month are January 2022, the pale winter portraits, and
-      November 2022, the Rawblocks heads. The summer masks of 2022 are almost
-      entirely opaque.
+      <strong>The portraits use the most translucent paint.</strong> Translucent
+      strokes are {percent(by['nifty-faces'].translucentShareMedian)} of a
+      typical Face and {percent(by.rawblocks.translucentShareMedian)} of a
+      typical Rawblocks. The two peaks by month are January 2022, the pale
+      winter portraits, and November 2022, the Rawblocks heads. The summer masks
+      of 2022 are almost entirely opaque.
     </p>
     <p>
-      <strong>Dark grounds have seasons.</strong> {percent(all.darkGroundShare)}{' '}
-      of all grounds are dark. December 2021 is the darkest month, then May
-      2022; from July 2023 on the ground is almost never dark.
+      <strong>Dark backgrounds come and go.</strong>{' '}
+      {percent(all.darkGroundShare)} of all grounds are dark. December 2021 is
+      the darkest month, then May 2022; from July 2023 on the ground is almost
+      never dark.
     </p>
     <p>
       <strong>Sessions.</strong> {sessions.activeDays} drawing days over three
@@ -115,8 +117,8 @@ const works = techniqueWorks.map((entry) => {
               : ''}
         </>
       ))}
-      . By hour the record peaks in the late evening and is quietest in the
-      small hours of UTC, which is an evening practice in Central European time.
+      . About a quarter of the drawings were recorded in the four hours around
+      midnight UTC.
     </p>
 
     <h2 id="build-order">The build, in tenths</h2>

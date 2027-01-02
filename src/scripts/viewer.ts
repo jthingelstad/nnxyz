@@ -95,7 +95,7 @@ export function initViewer() {
     stop();
     viewer!.removeAttribute('data-active');
     status.textContent =
-      'Playback could not load. The finished artwork is still available; try again.';
+      'The drawing couldn’t be replayed. Try again. The finished artwork is still here.';
     console.error(error);
   }
   play.addEventListener('click', async () => {

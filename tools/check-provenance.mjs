@@ -109,7 +109,7 @@ export async function checkProvenance(browser, base, output) {
         );
         assert.match(
           await page.locator('#provenance').innerText(),
-          /does not establish current/,
+          /may not show who owns the work today/,
         );
         await page.goto(`${base}/about/`);
         assert.equal(await page.locator('.collector-wallets').count(), 0);

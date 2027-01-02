@@ -124,7 +124,7 @@ export async function checkAbstract(browser, base, output, entrances = 5) {
     assert.ok(await page.locator('#provenance dl').isVisible());
     assert.match(
       await page.locator('#provenance').innerText(),
-      /does not establish current/,
+      /may not show who owns the work today/,
     );
     await page.getByRole('button', { name: /^Give kudos/ }).click();
     assert.ok(await page.locator('#kudos-notice').isVisible());

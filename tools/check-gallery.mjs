@@ -1144,7 +1144,7 @@ try {
     .click();
   await page
     .locator('[data-player-status]')
-    .filter({ hasText: 'finished artwork is still available' })
+    .filter({ hasText: 'finished artwork is still here' })
     .waitFor();
   assert.equal(
     await page.locator('[data-viewer]').getAttribute('data-active'),
