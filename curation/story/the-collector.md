@@ -5,7 +5,7 @@ order: 2
 kind: prose
 summary: Jamie Thingelstad found the board through a grant, bought one face, and kept buying until he held four complete series.
 sources:
-  - Jamie Thingelstad, The Weekly Thing #216, March 20, 2022, "Nifty Ink". Discovery through the Gitcoin grant; "loved Nifty Ink as soon as I discovered it"; "This isn't about buying NFTs and going to the moon"; "All about fun".
+  - Jamie Thingelstad, The Weekly Thing #216, March 20, 2022, "Nifty Ink". Discovery through the Gitcoin grant; "loved Nifty Ink as soon as I discovered it"; "This isn't about buying NFT's and 'going to the moon.'"; "All about fun".
   - thingelstad.com, April 23, 2022, "Support Ukraine via Nifty.Ink". Fifty copies, block lettering, "my one talent", the matched donation.
   - thingelstad.com, May 11, 2022. "I'm the top collector on Nifty Ink. I just have so much fun here."
   - thingelstad.com, May 29, 2022, "Gift for Weekly Thing POAP Holders". The HELLO ink.
@@ -19,7 +19,7 @@ sources:
   - The collector's statement on the front page (curation/collector-statement.json).
 ---
 
-This collection exists because one person kept buying. Jamie Thingelstad is a technology executive in Minneapolis who has kept a public record of his life and work for decades: a blog, a newsletter called The Weekly Thing, and a habit of writing down what he is enjoying. In March 2022 he wrote that he had found a drawing board called Nifty Ink through a grant listing and "loved it as soon as I discovered it." The appeal, in his words, was that it was not about money: "This isn't about buying NFTs and going to the moon. This is about a super-simple low-barrier platform that allows anyone to create, sell, buy created images for very low costs. Many are a dollar. All about fun."
+This collection exists because one person kept buying. Jamie Thingelstad is a technology executive in Minneapolis who has kept a public record of his life and work for decades: a blog, a newsletter called The Weekly Thing, and a habit of writing down what he is enjoying. In March 2022 he wrote that he had found a drawing board through a grant listing and "loved Nifty Ink as soon as I discovered it." The appeal, in his words, was that it was not about money: "This isn't about buying NFT's and 'going to the moon.' This is about a super-simple low-barrier platform that allows anyone to create, sell, buy created images for very low costs. Many are $1. … All about fun."
 
 He made things on it before he collected much. In April 2022 he drew the word UKRAINE in block letters, his "one talent," minted fifty copies at ten dollars and matched every sale with a donation. At the end of May he bought a hundred copies of a stranger's ink that said HELLO and sent one to every reader who held a newsletter token.
 

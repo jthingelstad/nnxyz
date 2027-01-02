@@ -179,10 +179,7 @@ export function startMuseum({
     b.hidden = !(room?.hangingCount > 1 && scene);
     if (!b.hidden)
       b.textContent =
-        'Next hanging · ' +
-        ((room.activeSet ?? 0) + 1) +
-        '/' +
-        room.hangingCount;
+        'More works · ' + ((room.activeSet ?? 0) + 1) + '/' + room.hangingCount;
   }
   function showHanging(r, set) {
     if (r.activeSet === set) return;
@@ -609,7 +606,7 @@ export function startMuseum({
         );
     }
     content.append(
-      element('p', s.text || 'A silent stop for looking.', 'bodycopy'),
+      element('p', s.text || 'There’s no audio for this one.', 'bodycopy'),
     );
   }
   function help() {
@@ -627,7 +624,7 @@ export function startMuseum({
       ),
       element(
         'p',
-        'The audio tour follows the room’s existing recordings and silent stops. You can keep walking while it plays. Switch on Room audio for an introduction the first time you enter each room. You can also start the full tour yourself.',
+        'The audio tour plays the room’s recordings and pauses at works that don’t have one. You can keep walking while it plays. Switch on Room audio for an introduction the first time you enter each room. You can also start the full tour yourself.',
       ),
       button(
         document.documentElement.dataset.theme === 'dark'
@@ -755,7 +752,7 @@ export function startMuseum({
       ),
       element(
         'p',
-        'Select a picture to hear its recorded label where available. Each stroke-based work has a drawing playback plaque. Select a preview in the hall to enter its room. The lift in the hall has a button for each floor.',
+        'Select a picture to hear about it, if it has a recording. Works drawn on Nifty Ink have a plaque that replays the drawing. Select a preview in the hall to enter its room. The lift in the hall has a button for each floor.',
       ),
     );
     const message = element('p', '', 'note');
@@ -767,7 +764,7 @@ export function startMuseum({
         closeSheet();
       } catch (error) {
         message.textContent =
-          'The headset did not start this visit. ' + error.message;
+          'The visit couldn’t start on your headset. ' + error.message;
         start.disabled = false;
       }
     });
@@ -850,7 +847,7 @@ export function startMuseum({
     if (scene) $('visit').hidden = false;
     else
       $('visit-entrance').querySelector('p').textContent =
-        'Open a room below to see the art and hear its audio tour. The walk-through needs WebGL.';
+        'Open a room below to see the art and hear its audio tour. Your browser can’t show the walk-through because it needs WebGL.';
   }
   startVisit();
   window.addEventListener('hashchange', startVisit);

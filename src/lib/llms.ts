@@ -32,7 +32,7 @@ export function llmsIndex(): string {
     '',
   );
   lines.push(
-    "The site shows the owned subset of each series, not a complete catalogue. Dates are UTC, from the archived creation timestamps. Readings are grounded in the picture, the archived record and the artist's own sourced words; numbers (stroke counts, dates, prices) come from the archive and the public ledgers, not from looking. Only the collector is named.",
+    "The site shows the owned subset of each series, not a complete catalogue. Dates are UTC, from the archived creation timestamps. Readings are grounded in the picture, the archived record and the artist's own sourced words; numbers (stroke counts, dates, prices) come from the archive and the public ledgers, not from looking. ",
     '',
   );
   lines.push('## Wings', '');

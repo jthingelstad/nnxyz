@@ -22,8 +22,8 @@ const editions = artworks.reduce((n, work) => n + work.ownedEditionCount, 0);
     <h2>The artwork and the archive</h2>
     <p>
       This gallery brings together {nnxyzTotal} nnxyz works and {scrimshaw}{' '}
-      works by Scrimshaw. The Nifty Ink archive preserves {artworks.length}{' '}
-      drawings representing {editions} owned editions at its saved snapshots.{' '}
+      works by Scrimshaw. The Nifty Ink archive holds {artworks.length}{' '}
+      drawings, in {editions} owned editions, as they were when it was saved.{' '}
       {abstractArtworks.length} Abstract works have been recovered from the
       collector’s earlier public gallery
       {later > 0 && (
@@ -36,15 +36,16 @@ const editions = artworks.reduce((n, work) => n + work.ownedEditionCount, 0);
     </p>
     <p>
       Each Nifty Ink drawing is reconstructed as a native vector image from its
-      archived brush paths. You can enlarge it, download its SVG, or watch the
-      drawing emerge. The paths and their order are recorded; playback timing is
+      archived brush paths. You can enlarge it, download its SVG, or watch it
+      being drawn. The paths and their order are recorded; playback timing is
       reconstructed.
     </p>
     <p>
-      Abstract is presented from its original published JPEGs, with enlargement
-      and downloads. Its earlier gallery records fifty numbered pieces, an
-      origin titled #0000 and a proof-of-stake work titled #pos. The recovered
-      records do not include brush paths or establish current token ownership.
+      The Abstract works are shown from the JPEGs in the collector’s earlier
+      gallery. You can enlarge and download them. That gallery records fifty
+      numbered pieces, an origin titled #0000 and a proof-of-stake work titled
+      #pos. The records have no brush paths, and they don’t show who owns each
+      token today.
     </p>
     <p>
       The artwork pages link to the collected NFTs. Nifty Ink links use the
@@ -74,9 +75,8 @@ const editions = artworks.reduce((n, work) => n + work.ownedEditionCount, 0);
         Abstract account
       </a>{' '}
       also lists scrimshaw.eth as the gift recipient beside #06. The ledger
-      confirms the April 2022 gifts; the earlier gallery’s dates and lists are
-      the collector’s historical account, kept distinct from a current ownership
-      snapshot.
+      confirms the April 2022 gifts. The earlier gallery’s dates and lists are
+      the collector’s own record from that time.
     </p>
     <h2>How the rooms were made</h2>
     <p>
@@ -89,11 +89,11 @@ const editions = artworks.reduce((n, work) => n + work.ownedEditionCount, 0);
       gallery’s. Dates are UTC, from the archived creation timestamps.
     </p>
     <p>
-      The gallery shows an owned subset. Title sequence does not establish
-      creation order, and <a href="/catalogue/">the catalogue</a> lists every
-      collection the artist is known to have made, held here or not. Only the
-      collector is named; other buyers appear by Ethereum name where they have
-      one, and are otherwise counted.
+      The gallery shows only the works in this collection. The numbers in the
+      titles don’t always follow the order the works were made.{' '}
+      <a href="/catalogue/">The catalogue</a> lists every collection the artist
+      is known to have made, held here or not. Other buyers appear by Ethereum
+      name where they have one, and are otherwise counted.
     </p>
     <p>
       <a href="/notes/">Notes from the curator →</a>, on how the rooms, the
